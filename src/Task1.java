@@ -5,7 +5,7 @@ public class Task1 {
         Scanner scan = new Scanner(System.in);
 
         double celIntoFahrenheit = 0;
-        double celsius;
+        double celsius = 0;
         boolean validCel = false;
 
         do {
@@ -14,7 +14,7 @@ public class Task1 {
                 celsius = scan.nextInt();
                 celIntoFahrenheit = (double) (celsius * 9 / 5) + 32;
                 scan.nextLine();
-                validCel = false;
+                validCel = true;
             }
             else {
                 System.out.println("You entered an invalid input. Try again: ");
@@ -22,7 +22,8 @@ public class Task1 {
             }
         } while (!validCel);
 
-        System.out.println("Your degrees C into degrees F is: " + celIntoFahrenheit);
+        System.out.printf("%-7s%-5s" , "Degrees F: " + celIntoFahrenheit);
+        System.out.printf("\n%-7s%5s", "Degrees C: " + celsius);
 
 
     }
