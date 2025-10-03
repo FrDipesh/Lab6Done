@@ -5,19 +5,22 @@ public class Task2 {
         Scanner scan = new Scanner(System.in);
 
         double fuelEfficiency = 0;
-        double gals;
-        double priceGasPerGal;
-        int miles = 0;
-        boolean validMiles = false;
+        double priceGasPerGal = 0;
+        double currentGas = 0;
+        double miles;
+        double cp100;
+        boolean validfuelEfficiency = false;
+        boolean validGasPrice = false;
+        boolean validCurrentGas = false;
 
 
 
         do {
             System.out.println("Enter current number of Gallons of Gasoline in Vehicle: ");
             if (scan.hasNextDouble()) {
-                gals = scan.nextDouble();
-                if (gals >= 0) {;
-                    validMiles = true;
+                currentGas = scan.nextDouble();
+                if (currentGas >= 0) {
+                    validCurrentGas = true;
                 }
                 System.out.println("You have entered an invalid value for gallons of gas. Try again.");
             }
@@ -25,26 +28,44 @@ public class Task2 {
                 System.out.println("You entered an invalid input. Try again: ");
                 scan.nextLine();
             }
-        } while (!validMiles);
+        } while (!validCurrentGas);
 
 
         do {
             System.out.println("What is your price of price of gas per gal $: ");
             if (scan.hasNextDouble()) {
                 priceGasPerGal = scan.nextDouble();
-                if (priceGasPerGal >= 0) {;
-                    validMiles = true;
+                if (priceGasPerGal > 0) {
+                    validGasPrice = true;
                 }
-                System.out.println("You have entered an invalid value for gallons of gas. Try again.");
+                System.out.println("You have entered an invalid value for cost for gas. Try again.");
             }
             else {
                 System.out.println("You entered an invalid input. Try again: ");
                 scan.nextLine();
             }
-        } while (!validMiles);
+        } while (!validGasPrice);
 
-        System.out.println("Cost per 100 miles is $: " + miles);
-        System.out.println("Distance left in Miles: " + fuelEfficiency);
+        do {
+            System.out.println("What os your fuel efficiency in MPG: ");
+            if (scan.hasNextDouble()) {
+                fuelEfficiency = scan.nextDouble();
+                if (currentGas > 0) {
+                    validfuelEfficiency = true;
+                }
+                System.out.println("You have entered an invalid fuel efficiency in MPG. Try again.");
+            }
+            else {
+                System.out.println("You entered an invalid input. Try again: ");
+                scan.nextLine();
+            }
+        } while (!validfuelEfficiency);
+
+
+        miles = 100/fuelEfficiency;
+        cp100 = miles * priceGasPerGal;
+
+        System.out.printf("%-30s%7s", "Cost per 100 miles in $: ", + cp100);
 
     }
 }
