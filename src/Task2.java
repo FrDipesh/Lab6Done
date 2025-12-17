@@ -22,7 +22,6 @@ public class Task2 {
                 if (currentGas >= 0) {
                     validCurrentGas = true;
                 }
-                System.out.println("You have entered an invalid value for gallons of gas. Try again.");
             }
             else {
                 System.out.println("You entered an invalid input. Try again: ");
@@ -38,7 +37,6 @@ public class Task2 {
                 if (priceGasPerGal > 0) {
                     validGasPrice = true;
                 }
-                System.out.println("You have entered an invalid value for cost for gas. Try again.");
             }
             else {
                 System.out.println("You entered an invalid input. Try again: ");
@@ -53,7 +51,6 @@ public class Task2 {
                 if (currentGas > 0) {
                     validfuelEfficiency = true;
                 }
-                System.out.println("You have entered an invalid fuel efficiency in MPG. Try again.");
             }
             else {
                 System.out.println("You entered an invalid input. Try again: ");
@@ -65,7 +62,6 @@ public class Task2 {
         miles = 100/fuelEfficiency;
         cp100 = miles * priceGasPerGal;
 
-        System.out.printf("%-30s%7s", "Cost per 100 miles in $: ", + cp100);
-
+        System.out.printf("Cost per 100 miles in $: %8s", + cp100);
     }
 }

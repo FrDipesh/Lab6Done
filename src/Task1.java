@@ -22,8 +22,8 @@ public class Task1 {
             }
         } while (!validCel);
 
-        System.out.printf("%-7s%-5s" , "Degrees F: " + celIntoFahrenheit);
-        System.out.printf("\n%-7s%5s", "Degrees C: " + celsius);
+        System.out.printf("Degrees F:%8s", celIntoFahrenheit);
+        System.out.printf("\nDegrees C:%8s", celsius);
 
 
     }
